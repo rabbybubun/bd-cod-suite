@@ -3,7 +3,7 @@
  * Plugin Name:       BD COD Suite – Cash on Delivery for Bangladesh
  * Plugin URI:        https://smrabby.com
  * Description:       Complete COD toolkit for Bangladeshi WooCommerce stores: BD mobile validation, 64-district checkout, district delivery charges, fake-order blocker, advance-charge TrxID, courier success ratio and more.
- * Version:           1.4.0
+ * Version:           1.4.1
  * Author:            Md. Rabby Islam
  * Author URI:        https://smrabby.com
  * License:           GPL-2.0-or-later
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDCS_VERSION', '1.4.0' );
+define( 'BDCS_VERSION', '1.4.1' );
 
 /* ---------- Helpers ---------- */
 
@@ -1577,6 +1577,10 @@ function bdcs_en_map() {
 		'↳ Checkout Editor' => '↳ Checkout Editor',
 		'↳ ব্লক লগ' => '↳ Block Log',
 		'ভাষা / Language:' => 'Language:',
+		'সেটিংস এক্সপোর্ট / ইমপোর্ট' => 'Settings export / import',
+		'এক সাইটের সেটিংস অন্য সাইটে নিতে JSON ফাইল ডাউনলোড করে সেখানে ইমপোর্ট করুন।' => 'Download the JSON file to move settings to another site, then import it there.',
+		'সেটিংস ডাউনলোড (JSON)' => 'Download settings (JSON)',
+		'ইমপোর্ট করুন' => 'Import',
 		'আজকের অর্ডার' => 'Orders today',
 		'আজকের COD অর্ডার' => 'COD orders today',
 		'আজকের অগ্রিম সংগ্রহ' => 'Advance collected today',
