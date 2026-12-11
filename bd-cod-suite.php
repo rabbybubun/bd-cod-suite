@@ -3,7 +3,7 @@
  * Plugin Name:       BD COD Suite – Cash on Delivery for Bangladesh
  * Plugin URI:        https://smrabby.com
  * Description:       Complete COD toolkit for Bangladeshi WooCommerce stores: BD mobile validation, 64-district checkout, district delivery charges, fake-order blocker, advance-charge TrxID, courier success ratio and more.
- * Version:           1.4.1
+ * Version:           1.4.2
  * Author:            Md. Rabby Islam
  * Author URI:        https://smrabby.com
  * License:           GPL-2.0-or-later
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDCS_VERSION', '1.4.1' );
+define( 'BDCS_VERSION', '1.4.2' );
 
 /* ---------- Helpers ---------- */
 
@@ -805,6 +805,15 @@ function bdcs_sanitize_settings( $input ) {
 			$c = isset( $row['charge'] ) ? (float) $row['charge'] : 0;
 			if ( in_array( $d, $valid, true ) && $c >= 0 ) {
 				$list[ $d ] = $c;
+			}
+		}
+	}
+	if ( empty( $list ) && ! empty( $input['district_charges_list'] ) && is_array( $input['district_charges_list'] ) ) {
+		$valid = bdcs_districts();
+		foreach ( $input['district_charges_list'] as $d => $c ) {
+			$d = sanitize_text_field( (string) $d );
+			if ( in_array( $d, $valid, true ) ) {
+				$list[ $d ] = (float) $c;
 			}
 		}
 	}
