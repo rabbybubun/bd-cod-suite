@@ -3,7 +3,7 @@
  * Plugin Name:       BD COD Suite – Cash on Delivery for Bangladesh
  * Plugin URI:        https://bdplugins.smrabby.com
  * Description:       Complete COD toolkit for Bangladeshi WooCommerce stores: BD mobile validation, 64-district checkout, district delivery charges, fake-order blocker, advance-charge TrxID, courier success ratio and more.
- * Version:           1.4.3
+ * Version:           1.4.5
  * Author:            Md. Rabby Islam
  * Author URI:        https://smrabby.com
  * License:           GPL-2.0-or-later
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BDCS_VERSION', '1.4.3' );
+define( 'BDCS_VERSION', '1.4.5' );
 
 /* ---------- Helpers ---------- */
 
@@ -639,24 +639,24 @@ add_action( 'woocommerce_thankyou', function ( $order_id ) {
 /* ---------- BD Plugins shared admin menu ---------- */
 if ( ! function_exists( 'bdplugins_register_parent_menu' ) ) {
 	function bdplugins_register_parent_menu() {
-		if ( isset( $GLOBALS['admin_page_hooks']['bd-cod-suite'] ) ) {
+		if ( isset( $GLOBALS['admin_page_hooks']['bd-plugins'] ) ) {
 			return;
 		}
 		add_menu_page(
 			__( 'BD Plugins', 'bd-cod-suite' ),
 			__( 'BD Plugins', 'bd-cod-suite' ),
 			'manage_woocommerce',
-			'bd-cod-suite',
+			'bd-plugins',
 			'bdplugins_overview_page',
 			'dashicons-store',
 			56
 		);
 		add_submenu_page(
-			'bd-cod-suite',
+			'bd-plugins',
 			__( 'Overview', 'bd-cod-suite' ),
 			__( 'Overview', 'bd-cod-suite' ),
 			'manage_woocommerce',
-			'bd-cod-suite',
+			'bd-plugins',
 			'bdplugins_overview_page'
 		);
 	}
@@ -768,7 +768,7 @@ if ( ! function_exists( 'bdplugins_register_parent_menu' ) ) {
 add_action( 'admin_menu', function () {
 	bdplugins_register_parent_menu();
 	add_submenu_page(
-		'bd-cod-suite',
+		'bd-plugins',
 		__( 'BD COD Suite', 'bd-cod-suite' ),
 		__( 'BD COD Suite', 'bd-cod-suite' ),
 		'manage_woocommerce',
@@ -776,7 +776,7 @@ add_action( 'admin_menu', function () {
 		'bdcs_settings_page'
 	);
 	add_submenu_page(
-		'bd-cod-suite',
+		'bd-plugins',
 		__( 'ব্লক লগ', 'bd-cod-suite' ),
 		__( '↳ ব্লক লগ', 'bd-cod-suite' ),
 		'manage_woocommerce',
@@ -1291,14 +1291,14 @@ add_action( 'woocommerce_admin_order_data_after_billing_address', function ( $or
 
 add_action( 'admin_menu', function () {
 	add_submenu_page(
-		'bd-cod-suite',
+		'bd-plugins',
 		__( 'Checkout Editor', 'bd-cod-suite' ),
 		__( '↳ Checkout Editor', 'bd-cod-suite' ),
 		'manage_woocommerce',
 		'bd-cod-suite-checkout-editor',
 		'bdcs_checkout_editor_page'
 	);
-} );
+}, 12 );
 
 function bdcs_checkout_editor_page() {
 	if ( isset( $_POST['bdcs_ce_save'] ) && check_admin_referer( 'bdcs_ce' ) ) {
