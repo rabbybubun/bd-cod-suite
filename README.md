@@ -2,7 +2,7 @@
 
 COD order protection and district delivery charges for Bangladeshi WooCommerce stores.
 
-**Version:** 1.4.0 · **Author:** [Md. Rabby Islam](https://smrabby.com) · **License:** GPLv2 or later
+**Version:** 1.4.1 · **Author:** [Md. Rabby Islam](https://smrabby.com) · **License:** GPLv2 or later
 
 ## Features
 
