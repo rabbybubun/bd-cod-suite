@@ -4,7 +4,7 @@ Tags: woocommerce, cash on delivery, cod, bangladesh, fake order
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,51 @@ Add your Steadfast API key and secret. The plugin checks the customer's delivery
 3. Order page with TrxID and success ratio
 
 == Changelog ==
+
+= 1.4.0 =
+* Partial advance payments (delivery charge or fixed amount) with due tracking on orders; Overview analytics (orders today, COD today, advance collected, blocked total); settings export/import (JSON); EN/BN language toggle.
+
+= 1.3.4 =
+* EN + BN labels now cover all 64 districts (Munshiganj, Nawabganj, Rangamati spelling variants).
+
+= 1.3.3 =
+* District dropdown labels now show EN + BN even on Bangla-locale sites.
+
+= 1.3.2 =
+* District resolution hardened: state codes with or without the BD- prefix, Bangla names and "Name (বাংলা)" labels all resolve to the district for charge lookup; orders store the district name instead of the raw state code.
+
+= 1.3.1 =
+* Block checkout fixes: district charges now resolve WooCommerce state codes (BD-xx) to district names; district labels show EN + BN; custom checkout fields and OTP render on block checkout; OTP validation only runs when the SMS API is configured (with an admin warning otherwise); TrxID field required state matches the setting.
+
+= 1.3.0 =
+* New Checkout Editor submenu: show/hide, required, custom labels, width and order for checkout fields; add custom fields (text/select/textarea/checkbox) saved to orders; one-click BD Simple Checkout preset and reset.
+
+= 1.2.7 =
+* Overview plugin cards now show each plugin's own logo.
+
+= 1.2.6 =
+* Overview: inactive suite plugins can be activated, and missing ones installed/downloaded, directly from the Overview cards. Overview works with any single suite plugin active.
+
+= 1.2.5 =
+* Overview cards redesigned (gradient support card, service checklist, developer stats).
+
+= 1.2.4 =
+* Block Log: unblock any phone/email (they can order again), delete individual records, download the log as CSV, and re-block from the unblocked list. Log now records the customer email too.
+
+= 1.2.3 =
+* Overview page now includes support, services and developer cards.
+
+= 1.2.2 =
+* Block Log moved to its own submenu page under BD Plugins (latest 100 records + clear log button).
+
+= 1.2.1 =
+* District search now matches Bangla names too (type গোপালগঞ্জ to find Gopalganj) and shows EN + BN; checkout district list shows both languages; table padding improved.
+
+= 1.2.0 =
+* District picker is now a clean searchable dropdown. Settings moved under the new shared "BD Plugins" admin menu.
+
+= 1.1.0 =
+* District charges now use an add/edit/delete table with a searchable district dropdown (64 districts) instead of the plain textarea. Existing District=Charge entries are migrated automatically.
 
 = 1.0.0 =
 * Initial release
